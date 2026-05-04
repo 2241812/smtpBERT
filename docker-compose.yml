@@ -1,0 +1,32 @@
+services:
+  smtpbert:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smtpbert
+    ports:
+      - "25:25"
+      - "8000:8000"
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+      - ./phishing_model:/app/phishing_model
+      - ./models:/app/models
+      - ./gateway_config.json:/app/gateway_config.json:ro
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+      - NVIDIA_VISIBLE_DEVICES=all
+      - CUDA_VISIBLE_DEVICES=0
+    runtime: nvidia
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "sh", "-c", "curl -s http://localhost:8000 > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  default:
+    name: smtpbert-network

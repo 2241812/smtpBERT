@@ -1,0 +1,16 @@
+{
+  "model": "distilbert",
+  "model_version": "unversioned",
+  "model_dir": "phishing_model",
+  "block_labels": [
+    1,
+    2,
+    3
+  ],
+  "malicious_threshold": 0.65,
+  "class_thresholds": {
+    "1": 0.6,
+    "2": 0.55,
+    "3": 0.55
+  }
+}
